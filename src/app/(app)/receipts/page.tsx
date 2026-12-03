@@ -70,8 +70,8 @@ export default async function ReceiptsPage({ searchParams }: { searchParams: Pro
         sub="Private, content-addressed storage. The same file cannot be uploaded twice; near-identical photographs are flagged for a human decision rather than merged automatically."
       />
 
-      <div className="grid" style={{ gridTemplateColumns: "minmax(0,1.65fr) minmax(0,1fr)", marginBottom: 16 }}>
-        <div className="grid grid-4" style={{ gridTemplateColumns: "repeat(4, minmax(0,1fr))" }}>
+      <div className="grid receipts-top">
+        <div className="grid receipts-stats">
           <div className="stat"><div className="stat-label">Documents</div><div className="stat-value">{summary?.total ?? 0}</div><div className="stat-foot">Stored originals</div></div>
           <div className="stat"><div className="stat-label">Needs review</div><div className="stat-value">{summary?.review ?? 0}</div><div className="stat-foot">Extracted fields unchecked</div></div>
           <div className="stat"><div className="stat-label">Duplicates flagged</div><div className="stat-value">{summary?.duplicates ?? 0}</div><div className="stat-foot">Near-duplicate images</div></div>
@@ -92,7 +92,7 @@ export default async function ReceiptsPage({ searchParams }: { searchParams: Pro
                 <label className="label" htmlFor="file">File</label>
                 <input id="file" name="file" type="file" required accept="image/*,application/pdf,text/csv,.xlsx,.xls" capture="environment" />
               </div>
-              <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
+              <div className="grid upload-fields">
                 <div className="field">
                   <label className="label" htmlFor="docType">Type</label>
                   <select id="docType" name="docType" defaultValue="RECEIPT">
